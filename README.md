@@ -58,7 +58,7 @@ If you find this repository helpful for your research, please consider citing:
 ```bibtex
 @article{gao2025towards,
       title={Towards Fine-Grained Code-Switch Speech Translation with Semantic Space Alignment}, 
-      author={Gao, Yan and Yang, Yazheng and Lan, Zhibin and Chen, Yidong and Zhang, Min and Wei, Daimeng and Huang, Hui and Su, Jinsong},
+      author={Gao, Yan and Yang, Yazheng and Lan, Zhibin and Chen, Yidong and Zhang, Min and Wei, Daimeng and Wong, Derek F and Su, Jinsong},
       journal={arXiv preprint arXiv:2511.10670},
       year={2025}
 }
