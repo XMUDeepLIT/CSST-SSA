@@ -45,3 +45,21 @@ NPROC_PER_NODE=4 xtuner train workspace/9b_llama3_chat_stage4_ntuml.py --deepspe
 NPROC_PER_NODE=4 xtuner test workspace/9b_llama3_chat_stage4_ntuml.py --checkpoint work_dir/9b_llama3_chat_stage4_ntuml/epoch_1.pth/mp_rank_00_model_states.pt
 ```
 
+## Acknowledgement
+[XTuner](https://github.com/InternLM/xtuner): the codebase we built upon. We greatly appreciate the excellent foundation provided by the authors.
+
+You can refer to [XTuner](https://github.com/InternLM/xtuner) for more detailed information.
+
+## Citation
+
+The extended version with appendices is available on [arXiv](https://arxiv.org/abs/2511.10670).
+
+If you find this repository helpful for your research, please consider citing:
+```bibtex
+@article{gao2025towards,
+      title={Towards Fine-Grained Code-Switch Speech Translation with Semantic Space Alignment}, 
+      author={Gao, Yan and Yang, Yazheng and Lan, Zhibin and Chen, Yidong and Zhang, Min and Wei, Daimeng and Huang, Hui and Su, Jinsong},
+      journal={arXiv preprint arXiv:2511.10670},
+      year={2025}
+}
+```
