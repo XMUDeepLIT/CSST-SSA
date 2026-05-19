@@ -124,28 +124,40 @@ class MonoASRDataset(Dataset):
         with open(os.path.join(src_wavs_path, split + '.tsv'), newline='', encoding='utf-8') as tsvfile:
             reader = csv.reader(tsvfile, delimiter='\t')
             # skip head
-            next(reader)
-            rows_read = 0
+            header = next(reader)
+            try:
+                path_col_index = header.index("path")
+            except ValueError:
+                raise ValueError(f"No path column exists")
+            try:
+                sentence_col_index = header.index("sentence")
+            except ValueError:
+                raise ValueError(f"No sentence column exists")
             for row in reader:
-                if len(row[2]) == 0:
+                if len(row[sentence_col_index]) == 0:
                     continue
-                if row[1] in src_dict:
-                    assert src_dict[row[1]] == row[2]
+                if row[path_col_index] in src_dict:
+                    assert src_dict[row[path_col_index]] == row[sentence_col_index]
                     continue
-                src_dict[row[1]] = row[2]
-                rows_read += 1
+                src_dict[row[path_col_index]] = row[sentence_col_index]
         with open(os.path.join(tgt_wavs_path, split + '.tsv'), newline='', encoding='utf-8') as tsvfile:
             reader = csv.reader(tsvfile, delimiter='\t')
-            next(reader)
-            rows_read = 0
+            header = next(reader)
+            try:
+                path_col_index = header.index("path")
+            except ValueError:
+                raise ValueError(f"No path column exists")
+            try:
+                sentence_col_index = header.index("sentence")
+            except ValueError:
+                raise ValueError(f"No sentence column exists")
             for row in reader:
-                if len(row[2]) == 0:
+                if len(row[sentence_col_index]) == 0:
                     continue
-                if row[1] in tgt_dict:
-                    assert tgt_dict[row[1]] == row[2]
+                if row[path_col_index] in tgt_dict:
+                    assert tgt_dict[row[path_col_index]] == row[sentence_col_index]
                     continue
-                tgt_dict[row[1]] = row[2]
-                rows_read += 1
+                tgt_dict[row[path_col_index]] = row[sentence_col_index]
         raw_data = convert_data(src_dict, src_lang, tgt_dict, tgt_lang)
         return raw_data
 
